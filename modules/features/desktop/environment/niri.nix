@@ -85,6 +85,8 @@
 	  honor-xdg-activation-with-invalid-serial = {};
 	};
 
+	workspaces."wallpaper" = {};
+
         input = {
 	  keyboard.xkb = {
 	    layout = "us";
@@ -103,7 +105,7 @@
 	};
 
 	binds = {
-	  #Missing: focus/move to first/last monitor, wheelscroll, workspace index, switch-layout, toggle-keyboard-shortcuts-inhibit
+	  #Missing: focus-column-first, wheelscroll, moving to workspace by index, switch-layout, toggle-keyboard-shortcuts-inhibit
 	  #TODO: make columns outside the monitor be visible without changing focus, named-workspaces(wallpaper)
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
@@ -172,6 +174,17 @@
 
 	  "Mod+Shift+C".action.move-workspace-down = {};
 	  "Mod+Shift+R".action.move-workspace-up = {};
+
+	  "Mod+grave".action.focus-workspace = "wallpaper";
+	  "Mod+1".action.focus-workspace = 1;
+	  "Mod+2".action.focus-workspace = 2;
+	  "Mod+3".action.focus-workspace = 3;
+	  "Mod+4".action.focus-workspace = 4;
+	  "Mod+5".action.focus-workspace = 5;
+	  "Mod+6".action.focus-workspace = 6;
+	  "Mod+7".action.focus-workspace = 7;
+	  "Mod+8".action.focus-workspace = 8;
+	  "Mod+9".action.focus-workspace = 9;
 
 	  #Window
 	  "Mod+Slash".action.consume-or-expel-window-left = {};
