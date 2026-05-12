@@ -11,6 +11,14 @@
       settings = {
         prefer-no-csd = true;
 
+	spawn-at-startup = [
+	  {
+	    command = [
+	      "noctalia-shell"
+	    ];
+	  }
+	];
+
         input = {
 	  keyboard.xkb = {
 	    layout = "us";
