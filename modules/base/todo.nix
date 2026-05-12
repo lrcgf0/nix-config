@@ -16,6 +16,8 @@
 
   powerManagement.powertop.enable = true;
 
+  services.upower.enable = true;
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
@@ -51,7 +53,7 @@
 
   programs.firefox.enable = true;
 
-  #nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.allowUnfree = true;
   
   environment.systemPackages = with pkgs; [
    # vim

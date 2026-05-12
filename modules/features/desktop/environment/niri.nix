@@ -1,11 +1,22 @@
 { inputs, config, pkgs, ... }: {
+  flake.modules.nixos.desktop = 
+  { pkgs, ... }: {
+    environment.systemPackages = [
+      pkgs.xwayland-satellite
+    ];
+  };
 
-  flake.modules.homeManager.desktop = {
+  flake.modules.homeManager.desktop = 
+    { pkgs, ... }: {
     imports = [
       inputs.niri.homeModules.niri
     ];
 
+    nixpkgs.overlays = [ inputs.niri.overlays.niri ];
+
     programs.niri = {
+      package = pkgs.niri-unstable;
+
       enable = true;
 
       settings = {
@@ -18,6 +29,61 @@
 	    ];
 	  }
 	];
+
+	window-rules  = [
+	  {
+	    # Rounded corners for a modern look
+	    geometry-corner-radius = 
+	      let
+	        r = 20.0;
+	      in
+	      {
+	        top-left = r;
+	        top-right = r;
+	        bottom-left = r;
+	        bottom-right = r;
+	      };
+
+	    # Clips window contents to the rounded corner boundaries
+	    clip-to-geometry = true;
+	    /*
+	    # Apps: blur them all without xray for a better look
+	    background-effect = {
+	      blur = true;
+	      xray = false;
+	    }; */ 
+	  } 
+        ];
+
+	layer-rules = [
+	  # Noctalia: blur everywhere without xray for a better look
+	  {
+	    matches = [ { namespace="^noctalia-(background|launcher-overlay|dock)-.*$"; } ];
+	    /*
+	    background-effect = {
+	      blur = true;
+	      xray = false;
+	    }; */
+	  } 
+
+	  {
+	    matches = [ { namespace = "^noctalia-wallpaper*"; } ];
+	    place-within-backdrop = true;
+	  }
+	];
+
+	layout = {
+	  background-color = "transparent";
+	};
+
+	overview = {
+	  workspace-shadow.enable = false;
+	};
+
+	debug = {
+	  # Allows notification actions and window activation from Noctalia
+	  honor-xdg-activation-with-invalid-serial = {};
+	};
 
         input = {
 	  keyboard.xkb = {
@@ -37,15 +103,28 @@
 	};
 
 	binds = {
-	  #Missing: set-volume, brightnessctl, focus/move to first/last monitor, wheelscroll, workspace index, switch-layout, toggle-keyboard-shortcuts-inhibit
-	  #TODO: make columns outside the monitor be visible without changing focus
+	  #Missing: focus/move to first/last monitor, wheelscroll, workspace index, switch-layout, toggle-keyboard-shortcuts-inhibit
+	  #TODO: make columns outside the monitor be visible without changing focus, named-workspaces(wallpaper)
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
 	  "Mod+O".action.toggle-overview = {};
-	  #"Mod+Return".spawn-sh = lib.getExe pkgs.kitty;
-	  "Mod+Return".action.spawn = "alacritty";
+	  "Mod+Return".action.spawn = "kitty";
 	  "Mod+apostrophe".action.close-window = {};
 	  "Mod+Shift+E".action.quit = {};
+
+	  #Noctalia: core functions
+	  "Mod+A".action.spawn-sh = "noctalia-shell ipc call launcher toggle";
+	  "Mod+Ctrl+V".action.spawn-sh = "noctalia-shell ipc call launcher clipboard";
+	  "Mod+F1".action.spawn-sh = "noctalia-shell ipc call sessionMenu toggle";
+	  "Mod+F11".action.spawn-sh = "noctalia-shell ipc call sessionMenu lockAndSuspend";
+	  "Mod+F12".action.spawn-sh = "noctalia-shell ipc call lockScreen lock";
+
+	  #Noctalia: system controls
+	  "Mod+F7".action.spawn-sh = "noctalia-shell ipc call volume increase";
+	  "Mod+F8".action.spawn-sh = "noctalia-shell ipc call volume decrease";
+	  "Mod+F6".action.spawn-sh = "noctalia-shell ipc call volume muteOutput";
+	  "Mod+F2".action.spawn-sh = "noctalia-shell ipc call brightness decrease";
+	  "Mod+F3".action.spawn-sh = "noctalia-shell ipc call brightness increase";
 
 	  #Column
 	  "Mod+H".action.focus-column-left = {};

@@ -4,7 +4,9 @@
     imports = with config.flake.modules.nixos;
     [
       base
+      shell
       desktop
+      games
     ]
 
     ++ [
