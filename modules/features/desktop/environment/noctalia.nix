@@ -7,9 +7,18 @@
     };
   };
       
-  flake.modules.homeManager.desktop = {
+  flake.modules.homeManager.desktop = 
+    { pkgs, ... }: {
     imports = [
       inputs.noctalia.homeModules.default
+    ];
+
+    home.sessionVariables = {
+      QT_QPA_PLATFORMTHEME  = "gtk3";
+    };
+
+    home.packages = with pkgs; [
+      nwg-look
     ];
 
     programs.noctalia-shell = {
