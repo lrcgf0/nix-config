@@ -8,6 +8,16 @@
 
   flake.modules.homeManager.desktop = 
     { pkgs, ... }: {
+
+    home.pointerCursor = {
+      gtk.enable = true;
+      x11.enable = true;
+
+      name = "Bibata-Modern-Ice";
+      package = pkgs.bibata-cursors;
+      size = 28;
+    };
+
     imports = [
       inputs.niri.homeModules.niri
     ];
@@ -80,12 +90,15 @@
 	  workspace-shadow.enable = false;
 	};
 
+	cursor = {
+	  theme = "Bibata-Modern-Ice";
+	  size = 28;
+	};
+
 	debug = {
 	  # Allows notification actions and window activation from Noctalia
 	  honor-xdg-activation-with-invalid-serial = {};
 	};
-
-	workspaces."wallpaper" = {};
 
         input = {
 	  keyboard.xkb = {
@@ -175,7 +188,7 @@
 	  "Mod+Shift+C".action.move-workspace-down = {};
 	  "Mod+Shift+R".action.move-workspace-up = {};
 
-	  "Mod+grave".action.focus-workspace = "wallpaper";
+	  "Mod+grave".action.focus-workspace = 9;
 	  "Mod+1".action.focus-workspace = 1;
 	  "Mod+2".action.focus-workspace = 2;
 	  "Mod+3".action.focus-workspace = 3;
