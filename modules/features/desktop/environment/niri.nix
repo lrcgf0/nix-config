@@ -1,6 +1,17 @@
 { inputs, config, pkgs, ... }: {
   flake.modules.nixos.desktop = 
   { pkgs, ... }: {
+
+    services.greetd = {
+      enable = true;
+      settings = { 
+        default_session = {
+          command = "${pkgs.greetd}/bin/agreety --cmd niri-session";
+	  user = "baunaa";
+        };
+      };
+    };
+
     environment.systemPackages = [
       pkgs.xwayland-satellite
     ];
@@ -39,6 +50,10 @@
 	    ];
 	  }
 	];
+
+	outputs.eDP-1 = {
+	  scale = 1.1;
+	};
 
 	window-rules  = [
 	  {
@@ -119,7 +134,7 @@
 
 	binds = {
 	  #Missing: focus-column-first, wheelscroll, moving to workspace by index, switch-layout, toggle-keyboard-shortcuts-inhibit
-	  #TODO: make columns outside the monitor be visible without changing focus, named-workspaces(wallpaper)
+	  #TODO: make columns outside the monitor be visible without changing focus, move column with respect to a monitor
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
 	  "Mod+O".action.toggle-overview = {};
