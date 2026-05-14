@@ -244,7 +244,7 @@
 	  "Super+Print".action.screenshot-window = {};
 
 	  #Hardware
-	  "Mod+Shift+F5".action.power-off-monitors = {};
+	  "Mod+F5".action.power-off-monitors = {};
 	  "Mod+Shift+B".action.spawn-sh = "bluetoothctl connect 44:EA:30:CA:82:69";
 
 	};
