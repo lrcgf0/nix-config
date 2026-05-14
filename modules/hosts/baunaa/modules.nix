@@ -18,6 +18,7 @@
 	    shell
 	    editors
 	    desktop
+	    sofia
 	  ];
       }
     ];
