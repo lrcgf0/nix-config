@@ -1,6 +1,7 @@
 { inputs, config, pkgs, ... }: {
   flake.modules.nixos.desktop = 
   { pkgs, ... }: {
+    nixpkgs.overlays = [ inputs.niri.overlays.niri ];
 
     services.greetd = {
       enable = true;
@@ -32,8 +33,6 @@
     imports = [
       inputs.niri.homeModules.niri
     ];
-
-    nixpkgs.overlays = [ inputs.niri.overlays.niri ];
 
     programs.niri = {
       package = pkgs.niri-unstable;
