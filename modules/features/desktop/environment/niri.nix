@@ -104,6 +104,12 @@
 	    { proportion = 0.5; }
 	    { proportion = 0.66666; }
 	  ];
+
+	  preset-window-heights = [
+	    { proportion = 0.33333; }
+	    { proportion = 0.5; }
+	    { proportion = 0.66666; }
+	  ];
 		
 	  background-color = "transparent";
 	};
@@ -162,6 +168,11 @@
 	  "Mod+F6".action.spawn-sh = "noctalia-shell ipc call volume muteOutput";
 	  "Mod+F2".action.spawn-sh = "noctalia-shell ipc call brightness decrease";
 	  "Mod+F3".action.spawn-sh = "noctalia-shell ipc call brightness increase";
+
+	  #Noctalia: plugins
+	  "Mod+Ctrl+slash".action.spawn-sh = "noctalia-shell ipc call plugin:keybind-cheatsheet toggle";
+	  "Mod+Ctrl+O".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro start";
+	  "Mod+Ctrl+E".action.spawn-sh = "noctalia-shell ipc call plugin:timer toggle";
 
 	  #Column
 	  "Mod+H".action.focus-column-left = {};

@@ -14,12 +14,8 @@
     ];
 
     home.sessionVariables = {
-      QT_QPA_PLATFORMTHEME  = "gtk3";
+      QT_QPA_PLATFORMTHEME  = "qt6ct";
     };
-
-    home.packages = with pkgs; [
-      nwg-look
-    ];
 
     programs.noctalia-shell = {
       enable = true;
