@@ -3,6 +3,7 @@
   { pkgs, ... }: {
   services.printing.enable = true;
   
+  /*
   services.auto-cpufreq.enable = true;
   services.auto-cpufreq.settings = {
     battery = {
@@ -13,6 +14,7 @@
       turbo = "auto";
     };
   };
+  */
 
   powerManagement.powertop.enable = true;
 
