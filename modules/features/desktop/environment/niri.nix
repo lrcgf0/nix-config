@@ -40,6 +40,10 @@
       enable = true;
 
       settings = {
+	outputs.eDP-1 = {
+	  scale = 1.1;
+	};
+
         prefer-no-csd = true;
 
 	spawn-at-startup = [
@@ -49,10 +53,6 @@
 	    ];
 	  }
 	];
-
-	outputs.eDP-1 = {
-	  scale = 1.1;
-	};
 
 	window-rules  = [
 	  {
@@ -132,7 +132,7 @@
 	  keyboard.xkb = {
 	    layout = "us";
 	    variant = "dvorak";
-	    options = "caps:backspace";
+	    options = "caps:backspace,lv3:switch";#compose:rctrl";
 	  };
 
 	  mod-key = "Alt";
