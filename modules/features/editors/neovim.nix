@@ -1,4 +1,10 @@
 {
+  flake.modules.nixos.editors = {
+    environment.variables = {
+      EDITOR = "nvim";
+    };
+  };
+
   flake.modules.homeManager.editors = {
     programs.neovim = {
       enable = true;

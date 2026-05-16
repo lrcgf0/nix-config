@@ -18,6 +18,13 @@
 
       shellWrapperName = "y";
 
+      settings = {
+        mgr = {
+	  show_hidden = true;
+	  linemode = "size";
+	};
+      };
+
       flavors =  { kanagawa-dragon = ./kanagawa-dragon;
       };
 

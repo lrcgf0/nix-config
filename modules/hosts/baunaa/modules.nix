@@ -5,6 +5,7 @@
     [
       base
       shell
+      editors
       desktop
       games
     ]
