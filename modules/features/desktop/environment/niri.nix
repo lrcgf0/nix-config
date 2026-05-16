@@ -146,7 +146,7 @@
 	};
 
 	binds = {
-	  #Missing: focus-column-first, wheelscroll, moving to workspace by index, switch-layout, toggle-keyboard-shortcuts-inhibit
+	  #Missing: wheelscroll, moving to workspace by index, switch-layout, toggle-keyboard-shortcuts-inhibit
 	  #TODO: make columns outside the monitor be visible without changing focus, move column with respect to a monitor
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
@@ -185,6 +185,11 @@
 	  "Mod+Ctrl+S".action.move-column-right = {};
 	  "Mod+Ctrl+T".action.move-window-down = {};
 	  "Mod+Ctrl+N".action.move-window-up = {};
+
+	  "Mod+D".action.focus-column-first = {};
+	  "Mod+Minus".action.focus-column-last = {};
+	  "Mod+Ctrl+D".action.move-column-to-first = {};
+	  "Mod+Ctrl+Minus".action.move-column-to-last = {};
 
 	  "Mod+P".action.switch-preset-column-width = {};
 	  "Mod+F".action.maximize-column = {};
