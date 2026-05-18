@@ -173,6 +173,7 @@
 	  #Noctalia: plugins
 	  "Mod+Ctrl+slash".action.spawn-sh = "noctalia-shell ipc call plugin:keybind-cheatsheet toggle";
 	  "Mod+Ctrl+O".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro start";
+	  "Mod+Shift+O".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro pause";
 	  "Mod+Ctrl+E".action.spawn-sh = "noctalia-shell ipc call plugin:timer toggle";
 
 	  #Column

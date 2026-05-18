@@ -14,18 +14,37 @@
         waylandFrontend = true;
 
 	settings = {
+	  globalOptions = {
+	    "Hotkey/EnumerateForwardKeys" = {
+	      "0" = "Control+Super+space";
+	    };
+
+	    "Behavior" = {
+	      "ActiveByDefault" = true;
+	      "resetStateWhenFocusIn" = "No";
+	      "ShareInputState" = "All";
+
+	      "OverrideXkbOption" = true;
+	      "CustomXkbOption" = "caps:backspace,lv3:switch";
+	    };
+	  };
+
 	  inputMethod = {
-	    "Group/0" = {
-	      Nmae = "Default";
+	    "Groups/0" = {
+	      Name = "Default";
 	      "Default Layout" = "us";
 	      DefaultIM = "keyboard-us";
 	    };
 
-	    "Group/0/Items/0".Name = "keyboard-us";
-	    "Group/0/Items/1".Name = "keyboard-fr-bepo";
-	    "Group/0/Items/2".Name = "keyboard-gr-polytonic";
+	    "Groups/0/Items/0".Name = "keyboard-us";
+	    "Groups/0/Items/1".Name = "keyboard-fr-ergol";
+	    "Groups/0/Items/2".Name = "keyboard-gr-polytonic";
+
+	    "GroupOrder" = {
+	      "0" = "Default";
+	    };
 	  };
-	};
+	};  
       };
     };
   };
