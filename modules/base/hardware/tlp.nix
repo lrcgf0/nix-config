@@ -5,7 +5,8 @@
 
       settings = {
         #DEVICES_TO_ENABLE_ON_STARTUP = "bluetooth nfc wifi wwan";
-        USB_EXCLUDE_BTUSB="1";
+        USB_AUTOSUSPEND = "0";
+        #USB_EXCLUDE_BTUSB="1";
       };
     };
   };
