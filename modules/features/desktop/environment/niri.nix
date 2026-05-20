@@ -20,6 +20,9 @@
 
   flake.modules.homeManager.desktop = 
     { pkgs, ... }: {
+    home.packages = with pkgs; [
+      wireplumber
+    ];
 
     home.pointerCursor = {
       gtk.enable = true;
@@ -146,7 +149,7 @@
 	};
 
 	binds = {
-	  #Missing: wheelscroll, moving to workspace by index, switch-layout, toggle-keyboard-shortcuts-inhibit
+	  #Missing: moving to workspace by index, switch-layout, toggle-keyboard-shortcuts-inhibit
 	  #TODO: make columns outside the monitor be visible without changing focus, move column with respect to a monitor
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
@@ -172,9 +175,9 @@
 
 	  #Noctalia: plugins
 	  "Mod+Ctrl+slash".action.spawn-sh = "noctalia-shell ipc call plugin:keybind-cheatsheet toggle";
-	  "Mod+F4".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro start";
+	  "Mod+F4".action.spawn-sh = "noctalia-shell ipc call idleInhibitor enable; noctalia-shell ipc call plugin:pomodoro start";
 	  "Mod+Ctrl+F4".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro pause";
-	  "Mod+Shift+F4".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro resetAll";
+	  "Mod+Shift+F4".action.spawn-sh = "noctalia-shell ipc call idleInhibitor disable; noctalia-shell ipc call plugin:pomodoro resetAll";
 	  "Mod+Ctrl+E".action.spawn-sh = "noctalia-shell ipc call plugin:timer toggle";
 
 	  #Column
@@ -205,6 +208,12 @@
 	  "Mod+Ctrl+J".action.center-visible-columns = {};
 
 	  "Mod+Comma".action.toggle-column-tabbed-display = {};
+
+      "Mod+Shift+1".action.focus-column = 1;
+      "Mod+Shift+2".action.focus-column = 2;
+      "Mod+Shift+3".action.focus-column = 3;
+      "Mod+Shift+4".action.focus-column = 4;
+      "Mod+Shift+5".action.focus-column = 5;
 
 	  #Monitor
 	  "Mod+Shift+H".action.focus-monitor-left = {};
@@ -279,6 +288,10 @@
 	  #Hardware
 	  "Mod+Semicolon".action.power-off-monitors = {};
 	  "Mod+Shift+B".action.spawn-sh = "bluetoothctl connect 44:EA:30:CA:82:69";
+      "Mod+period".action.spawn-sh = ''
+        pid=$(niri msg --json focused-window | jq -r '.pid')
+        wpctl set-mute --pid "$pid" toggle
+      '';
 
 	};
       };
