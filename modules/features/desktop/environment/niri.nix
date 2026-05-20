@@ -263,13 +263,13 @@
       "Mod+WheelScrollUp".cooldown-ms = 150;
       "Mod+Ctrl+WheelScrollDown".action.move-column-to-workspace-down = {};
       "Mod+Ctrl+WheelScrollDown".cooldown-ms = 150;
-      "Mod+Ctrl+WheelScrollUp".action.move-column-to-workspace-up = {}
+      "Mod+Ctrl+WheelScrollUp".action.move-column-to-workspace-up = {};
       "Mod+Ctrl+WheelScrollUp".cooldown-ms = 150;
 
       "Mod+Shift+WheelScrollDown".action.focus-column-right = {};
       "Mod+Shift+WheelScrollUp".action.focus-column-left = {};
-      "Mod+Ctrl+ShiftWheelScrollDown".action.move-column-right = {};
-      "Mod+Ctrl+ShiftWheelScrollUp".action.move-column-left = {};
+      "Mod+Ctrl+Shift+WheelScrollDown".action.move-column-right = {};
+      "Mod+Ctrl+Shift+WheelScrollUp".action.move-column-left = {};
 
 	  #Screenshot
 	  "Print".action.screenshot = {};
