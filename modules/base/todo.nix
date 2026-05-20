@@ -63,5 +63,7 @@
     wev
   ];
 
+  programs.nix-ld.enable = true;
+
 };
 }

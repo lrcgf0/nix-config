@@ -164,16 +164,17 @@
 	  "Mod+F12".action.spawn-sh = "noctalia-shell ipc call lockScreen lock";
 
 	  #Noctalia: system controls
-	  "Mod+F7".action.spawn-sh = "noctalia-shell ipc call volume increase";
-	  "Mod+F8".action.spawn-sh = "noctalia-shell ipc call volume decrease";
+	  "Mod+F7".action.spawn-sh = "noctalia-shell ipc call volume decrease";
+	  "Mod+F8".action.spawn-sh = "noctalia-shell ipc call volume increase";
 	  "Mod+F6".action.spawn-sh = "noctalia-shell ipc call volume muteOutput";
 	  "Mod+F2".action.spawn-sh = "noctalia-shell ipc call brightness decrease";
 	  "Mod+F3".action.spawn-sh = "noctalia-shell ipc call brightness increase";
 
 	  #Noctalia: plugins
 	  "Mod+Ctrl+slash".action.spawn-sh = "noctalia-shell ipc call plugin:keybind-cheatsheet toggle";
-	  "Mod+Ctrl+O".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro start";
-	  "Mod+Shift+O".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro pause";
+	  "Mod+F4".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro start";
+	  "Mod+Ctrl+F4".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro pause";
+	  "Mod+Shift+F4".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro resetAll";
 	  "Mod+Ctrl+E".action.spawn-sh = "noctalia-shell ipc call plugin:timer toggle";
 
 	  #Column
@@ -254,6 +255,21 @@
 
 	  "Mod+Z".action.toggle-window-floating = {};
 	  "Mod+Shift+Z".action.switch-focus-between-floating-and-tiling = {};
+
+      #wheelscroll
+      "Mod+WheelScrollDown".action.focus-workspace-down = {};
+      "Mod+WheelScrollDown".cooldown-ms = 150;
+      "Mod+WheelScrollUp".action.focus-workspace-up = {};
+      "Mod+WheelScrollUp".cooldown-ms = 150;
+      "Mod+Ctrl+WheelScrollDown".action.move-column-to-workspace-down = {};
+      "Mod+Ctrl+WheelScrollDown".cooldown-ms = 150;
+      "Mod+Ctrl+WheelScrollUp".action.move-column-to-workspace-up = {}
+      "Mod+Ctrl+WheelScrollUp".cooldown-ms = 150;
+
+      "Mod+Shift+WheelScrollDown".action.focus-column-right = {};
+      "Mod+Shift+WheelScrollUp".action.focus-column-left = {};
+      "Mod+Ctrl+ShiftWheelScrollDown".action.move-column-right = {};
+      "Mod+Ctrl+ShiftWheelScrollUp".action.move-column-left = {};
 
 	  #Screenshot
 	  "Print".action.screenshot = {};
