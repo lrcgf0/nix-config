@@ -13,9 +13,14 @@
       };
     };
 
-    environment.systemPackages = [
-      pkgs.xwayland-satellite
+    environment.systemPackages = with pkgs; [
+      xwayland-satellite
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-gnome
+      nautilus
     ];
+
+    programs.dconf.enable = true;
   };
 
   flake.modules.homeManager.desktop = 
@@ -80,7 +85,12 @@
 	      xray = false;
 	    }; */ 
 	  } 
-        ];
+
+      {
+        matches = [ { title = "viewer.py"; } ];
+        open-maximized = true;
+      }
+    ];
 
 	layer-rules = [
 	  # Noctalia: blur everywhere without xray for a better look

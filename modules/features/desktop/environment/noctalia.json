@@ -31,7 +31,7 @@
           {
             "clockColor": "none",
             "customFont": "",
-            "formatHorizontal": "HH:mm ddd, MM-dd",
+            "formatHorizontal": "HH:mm MM-dd ddd",
             "formatVertical": "HH mm - dd MM",
             "id": "Clock",
             "tooltipFormat": "HH:mm ddd, MM-dd",
@@ -140,6 +140,11 @@
             "id": "plugin:pomodoro"
           },
           {
+            "iconColor": "none",
+            "id": "KeepAwake",
+            "textColor": "none"
+          },
+          {
             "displayMode": "onhover",
             "iconColor": "none",
             "id": "Volume",
@@ -156,13 +161,6 @@
             "showPowerProfiles": false
           },
           {
-            "applyToAllMonitors": false,
-            "displayMode": "onhover",
-            "iconColor": "none",
-            "id": "Brightness",
-            "textColor": "none"
-          },
-          {
             "colorizeDistroLogo": false,
             "colorizeSystemIcon": "none",
             "colorizeSystemText": "none",
@@ -170,7 +168,7 @@
             "enableColorization": false,
             "icon": "noctalia",
             "id": "ControlCenter",
-            "useDistroLogo": false
+            "useDistroLogo": true
           }
         ]
       },
@@ -699,7 +697,7 @@
     "openedPanel": "",
     "lockScreenActive": false,
     "wallpapers": {
-      "eDP-1": "/home/baunaa/wallpapers/20260320_163547.png"
+      "eDP-1": "/home/baunaa/wallpapers/20260320_163354.png"
     },
     "desktopWidgetsEditMode": false,
     "display": {
@@ -720,7 +718,7 @@
       }
     },
     "notificationsState": {
-      "lastSeenTs": 1779017103000
+      "lastSeenTs": 1779374814000
     },
     "changelogState": {
       "lastSeenVersion": "v4.7.8"
