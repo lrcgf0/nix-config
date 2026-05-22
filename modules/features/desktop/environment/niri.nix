@@ -90,6 +90,10 @@
         matches = [ { title = "viewer.py"; } ];
         open-maximized = true;
       }
+      { 
+        matches = [ { title = ".viewer-wrapped"; } ];
+        open-maximized = true;
+      }
     ];
 
 	layer-rules = [
@@ -164,7 +168,7 @@
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
 	  "Mod+O".action.toggle-overview = {};
-	  "Mod+Return".action.spawn = "kitty";
+
 	  "Mod+Q".action.spawn = "zen";
 	  "Mod+apostrophe".action.close-window = {};
 	  "Mod+Shift+E".action.quit = {};
@@ -298,10 +302,6 @@
 	  #Hardware
 	  "Mod+Semicolon".action.power-off-monitors = {};
 	  "Mod+Shift+B".action.spawn-sh = "bluetoothctl connect 44:EA:30:CA:82:69";
-      "Mod+period".action.spawn-sh = ''
-        pid=$(niri msg --json focused-window | jq -r '.pid')
-        wpctl set-mute --pid "$pid" toggle
-      '';
 
 	};
       };
