@@ -169,7 +169,7 @@
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
 	  "Mod+O".action.toggle-overview = {};
       "Mod+Return".action.spawn = "kitty";
-	  "Mod+Q".action.spawn = "zen";
+	  "Mod+K".action.spawn = "zen";
 	  "Mod+apostrophe".action.close-window = {};
 	  "Mod+Shift+E".action.quit = {};
 
@@ -189,12 +189,14 @@
 
 	  #Noctalia: plugins
 	  "Mod+Ctrl+slash".action.spawn-sh = "noctalia-shell ipc call plugin:keybind-cheatsheet toggle";
-	  "Mod+F4".action.spawn-sh = "noctalia-shell ipc call idleInhibitor enable; noctalia-shell ipc call plugin:pomodoro start";
-	  "Mod+Ctrl+F4".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro pause";
-	  "Mod+Shift+F4".action.spawn-sh = "noctalia-shell ipc call idleInhibitor disable; noctalia-shell ipc call plugin:pomodoro resetAll";
+	  "Mod+M".action.spawn-sh = "noctalia-shell ipc call idleInhibitor enable; noctalia-shell ipc call plugin:pomodoro start";
+	  "Mod+Ctrl+M".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro pause";
+	  "Mod+Shift+M".action.spawn-sh = "noctalia-shell ipc call idleInhibitor disable; noctalia-shell ipc call plugin:pomodoro resetAll";
 	  "Mod+Ctrl+E".action.spawn-sh = "noctalia-shell ipc call plugin:timer toggle";
 
 	  #Column
+      "Mod+semicolon".action.focus-column-left = {};
+      "Mod+Q".action.focus-column-right = {};
 	  "Mod+H".action.focus-column-left = {};
 	  "Mod+S".action.focus-column-right = {};
 	  "Mod+T".action.focus-window-down = {};
@@ -218,8 +220,8 @@
 	  "Mod+BracketLeft".action.set-column-width = "-10%";
 	  "Mod+BracketRight".action.set-column-width = "+10%";
 
-	  "Mod+J".action.center-column = {};
-	  "Mod+Ctrl+J".action.center-visible-columns = {};
+	  "Mod+X".action.center-column = {};
+	  "Mod+Ctrl+X".action.center-visible-columns = {};
 
 	  "Mod+Comma".action.toggle-column-tabbed-display = {};
 
@@ -300,7 +302,7 @@
 	  "Super+Print".action.screenshot-window = {};
 
 	  #Hardware
-	  "Mod+Semicolon".action.power-off-monitors = {};
+	  "Mod+J".action.power-off-monitors = {};
 	  "Mod+Shift+B".action.spawn-sh = "bluetoothctl connect 44:EA:30:CA:82:69";
 
 	};
