@@ -168,7 +168,7 @@
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
 	  "Mod+O".action.toggle-overview = {};
-
+      "Mod+Return".action.spawn = "kitty";
 	  "Mod+Q".action.spawn = "zen";
 	  "Mod+apostrophe".action.close-window = {};
 	  "Mod+Shift+E".action.quit = {};

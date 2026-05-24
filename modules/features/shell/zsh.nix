@@ -25,8 +25,19 @@
       };
 
       initContent = ''
+        bindkey '^E' autosuggest-accept
         bindkey "^[[1;5C" forward-word
-	bindkey "^[[1;5D" backward-word
+	    bindkey "^[[1;5D" backward-word
+
+        mpvv() {
+          local -a cover
+
+          zparseopts -D -E c:=cover
+
+          mpv "$@" \
+            --cover-art-file="''${cover[2]}" \
+            --audio-display=external-first
+        }
       '';
     };
   };
