@@ -8,6 +8,7 @@
       editors
       desktop
       games
+      dev
     ]
 
     ++ [
@@ -20,6 +21,7 @@
 	    editors
 	    desktop
 	    sofia
+        dev
 	  ];
       }
     ];
