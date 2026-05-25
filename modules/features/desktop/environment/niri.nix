@@ -163,14 +163,14 @@
 	};
 
 	binds = {
-	  #Missing: moving to workspace by index, switch-layout, toggle-keyboard-shortcuts-inhibit
+	  #Missing: moving to workspace by index, switch-layout, toggle-keyboard-shortcuts-inhibit, center-column
 	  #TODO: make columns outside the monitor be visible without changing focus, move column with respect to a monitor
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
 	  "Mod+O".action.toggle-overview = {};
       "Mod+Return".action.spawn = "kitty";
 	  "Mod+K".action.spawn = "zen";
-	  "Mod+apostrophe".action.close-window = {};
+	  "Mod+X".action.close-window = {};
 	  "Mod+Shift+E".action.quit = {};
 
 	  #Noctalia: core functions
@@ -219,9 +219,6 @@
 
 	  "Mod+BracketLeft".action.set-column-width = "-10%";
 	  "Mod+BracketRight".action.set-column-width = "+10%";
-
-	  "Mod+X".action.center-column = {};
-	  "Mod+Ctrl+X".action.center-visible-columns = {};
 
 	  "Mod+Comma".action.toggle-column-tabbed-display = {};
 

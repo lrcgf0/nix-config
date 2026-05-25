@@ -1,7 +1,7 @@
 {
   flake.modules.homeManager.dev = 
   { pkgs, ... }: {
-    homePackages = with pkgs; [
+    home.packages = with pkgs; [
       sbcl
     ];
   };
