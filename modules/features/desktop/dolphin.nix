@@ -9,6 +9,7 @@
     home.packages = with pkgs; [
       kdePackages.dolphin
       kdePackages.kservice
+      kdePackages.ark
       pipewire
     ];
   };
