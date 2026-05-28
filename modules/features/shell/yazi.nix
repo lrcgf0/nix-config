@@ -25,13 +25,13 @@
 	};
       };
 
-      flavors =  { kanagawa-dragon = ./kanagawa-dragon;
+      flavors =  { tokyo-night = ./tokyo-night.yazi;
       };
 
       theme = {
         flavor = { 
-	  light = "kanagawa-dragon";
-	  dark = "kanagawa-dragon";
+	  light = "tokyo-night";
+	  dark = "tokyo-night";
 	};
       };
     };
