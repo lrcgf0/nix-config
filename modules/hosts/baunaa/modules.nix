@@ -21,6 +21,7 @@
 	    desktop
 	    sofia
         dev
+        ai
 	  ];
       }
     ];

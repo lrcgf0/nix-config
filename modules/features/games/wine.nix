@@ -8,9 +8,11 @@
     };
   in {
     environment.systemPackages = [
-      stable.lutris
+      pkgs.lutris
+      pkgs.wineWowPackages.stagingFull
       pkgs.wineWow64Packages.base
       pkgs.winetricks
+      pkgs.adwaita-icon-theme
     ];
 
     hardware.graphics.enable32Bit = true;

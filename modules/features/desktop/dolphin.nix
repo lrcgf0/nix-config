@@ -11,6 +11,9 @@
       kdePackages.kservice
       kdePackages.ark
       pipewire
+      kdePackages.ffmpegthumbs
+      kdePackages.kdegraphics-thumbnailers
+      kdePackages.qtimageformats
     ];
   };
 }

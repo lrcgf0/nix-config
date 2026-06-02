@@ -35,13 +35,22 @@
 	      "Default Layout" = "us";
 	      DefaultIM = "keyboard-us";
 	    };
+        "Group/1" = {
+          Name = "2";
+          "Default Layout" = "us";
+          DefaultIM = "keyboard-us";
+        };
 
 	    "Groups/0/Items/0".Name = "keyboard-us";
 	    "Groups/0/Items/1".Name = "keyboard-fr-ergol";
 	    "Groups/0/Items/2".Name = "keyboard-gr-polytonic";
 
+        "Groups/1/Items/0".Name = "keyboard-us";
+        "Groups/1/Items/1".Name = "mozc";
+
 	    "GroupOrder" = {
 	      "0" = "Default";
+          "1" = "2";
 	    };
 	  };
 	};  

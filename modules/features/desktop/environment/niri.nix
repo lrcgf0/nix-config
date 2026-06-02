@@ -195,8 +195,8 @@
 	  "Mod+Ctrl+E".action.spawn-sh = "noctalia-shell ipc call plugin:timer toggle";
 
 	  #Column
-      "Mod+semicolon".action.focus-column-left = {};
-      "Mod+Q".action.focus-column-right = {};
+      "Mod+semicolon".action.focus-column-left-or-last = {};
+      "Mod+Q".action.focus-column-right-or-first = {};
 	  "Mod+H".action.focus-column-left = {};
 	  "Mod+S".action.focus-column-right = {};
 	  "Mod+T".action.focus-window-down = {};

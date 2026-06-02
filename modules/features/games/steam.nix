@@ -3,6 +3,7 @@
     nixpkgs.overlays = [
       (final: prev: {
         steam = prev.steam.override {
+      extraPkgs = pkgs: with pkgs; [ gamemode ];
 	  extraArgs = "-cef-disable-gpu-compositing";
 	};
       })

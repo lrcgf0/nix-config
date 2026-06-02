@@ -16,6 +16,7 @@
      libXrender
      fontconfig
      freetype
+     vulkan-loader
     ];
   };
 }
