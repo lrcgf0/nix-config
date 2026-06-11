@@ -147,8 +147,8 @@
 
         input = {
 	  keyboard.xkb = {
-	    layout = "us";
-	    variant = "dvorak";
+	    layout = "us,us";
+	    variant = "dvorak,";
 	    options = "caps:backspace,lv3:switch";#compose:rctrl";
 	  };
 
@@ -172,6 +172,8 @@
 	  "Mod+K".action.spawn = "zen";
 	  "Mod+X".action.close-window = {};
 	  "Mod+Shift+E".action.quit = {};
+      "Mod+F5".action.spawn-sh = "fcitx5-remote -g 2 && niri msg action switch-layout 'next'";
+      "Mod+Shift+F5".action.spawn-sh = "fcitx5-remote -g Default && niri msg action switch-layout 'next'";
 
 	  #Noctalia: core functions
 	  "Mod+A".action.spawn-sh = "noctalia-shell ipc call launcher toggle";

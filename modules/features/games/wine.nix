@@ -9,7 +9,6 @@
   in {
     environment.systemPackages = [
       pkgs.lutris
-      pkgs.wineWowPackages.stagingFull
       pkgs.wineWow64Packages.base
       pkgs.winetricks
       pkgs.adwaita-icon-theme
