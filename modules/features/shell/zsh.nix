@@ -19,9 +19,13 @@
 
       history = {
         size = 10000;
-	path = "$HOME/.zsh_history";
-	ignoreDups = true;
-	share = true;
+    	path = "$HOME/.zsh_history";
+	    ignoreDups = true;
+    	share = true;
+      };
+
+      sessionVariables = {
+        EDITOR = "nvim";
       };
 
       initContent = ''

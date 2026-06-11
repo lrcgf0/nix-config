@@ -20,19 +20,37 @@
 
       settings = {
         mgr = {
-	  show_hidden = true;
-	  linemode = "size";
-	};
+	      show_hidden = true;
+	      linemode = "size";
+	    };
+
+        opener = {
+          image = [
+            { 
+              run = "viewer \"$@\"";
+              orphan = true;
+              desc = "viewer";
+            }
+          ];
+        };
+
+        open = {
+          prepend_rules = [
+            {
+              mime = "image/*";
+              use = "image";
+            }
+          ];
+        };
       };
 
-      flavors =  { tokyo-night = ./tokyo-night.yazi;
-      };
+      flavors =  { tokyo-night = ./tokyo-night.yazi; };
 
       theme = {
         flavor = { 
-	  light = "tokyo-night";
-	  dark = "tokyo-night";
-	};
+	      light = "tokyo-night";
+	      dark = "tokyo-night";
+	    };
       };
     };
   };
