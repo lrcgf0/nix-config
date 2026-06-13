@@ -83,6 +83,11 @@
           key = "K";
           action = ":m '<-2<CR>gv=gv";
         }
+        { 
+          mode = "i";
+          key = "jk";
+          action = "<ESC>";
+        }
       ];
 
       extraConfigLua = ''

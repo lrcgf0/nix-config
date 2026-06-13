@@ -168,10 +168,13 @@
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
 	  "Mod+O".action.toggle-overview = {};
-      "Mod+Return".action.spawn = "kitty";
-	  "Mod+K".action.spawn = "zen";
 	  "Mod+X".action.close-window = {};
 	  "Mod+Shift+E".action.quit = {};
+      
+      "Mod+Return".action.spawn = "kitty";
+      "Mod+Ctrl+Return".action.spawn-sh = "kitty -o background_opacity=1.0";
+	  "Mod+Shift+Return".action.spawn = "zen";
+     
       "Mod+F5".action.spawn-sh = "fcitx5-remote -g 2 && niri msg action switch-layout 'next'";
       "Mod+Shift+F5".action.spawn-sh = "fcitx5-remote -g Default && niri msg action switch-layout 'next'";
 
