@@ -28,6 +28,14 @@
         EDITOR = "nvim";
       };
 
+      setOptions = [
+        "EXTENDED_GLOB"
+      ];
+
+      shellAliases = {
+        "cf" = "find . -type f | wc -l";
+      };
+
       initContent = ''
         bindkey '^E' autosuggest-accept
         bindkey "^[[1;5C" forward-word
@@ -41,6 +49,15 @@
           mpv "$@" \
             --cover-art-file="''${cover[2]}" \
             --audio-display=external-first
+        }
+
+        alarm() {
+          local minutes=$1
+          local t=$EPOCHSECONDS
+          local t_fmt=$(strftime "%H:%M" $t)
+          local end_fmt=$(strftime "%H:%M" $((t + minutes*60)))
+          echo "''${t_fmt} - ''${end_fmt}"
+          sleep $((minutes*60)) && viewer -rs ~/nai/output/costume
         }
       '';
     };

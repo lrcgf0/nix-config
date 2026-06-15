@@ -5,6 +5,7 @@
       unzip
       localsend
       dua
+      bitwarden-cli
     ];
 
     programs.fastfetch.enable = true;

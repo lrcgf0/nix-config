@@ -2,6 +2,7 @@
   flake.modules.homeManager.shell = 
     { pkgs, ...}: {
     home.packages = with pkgs; [
+      file
       ffmpeg
       _7zz
       jq

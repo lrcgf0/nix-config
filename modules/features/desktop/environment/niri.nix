@@ -176,7 +176,7 @@
 	  "Mod+Shift+Return".action.spawn = "zen";
      
       "Mod+F5".action.spawn-sh = "fcitx5-remote -g 2 && niri msg action switch-layout 'next'";
-      "Mod+Shift+F5".action.spawn-sh = "fcitx5-remote -g Default && niri msg action switch-layout 'next'";
+      "Mod+Shift+F5".action.spawn-sh = "fcitx5-remote -g Default && fcitx5-remote -s keyboard-us && niri msg action switch-layout 'next'";
 
 	  #Noctalia: core functions
 	  "Mod+A".action.spawn-sh = "noctalia-shell ipc call launcher toggle";
