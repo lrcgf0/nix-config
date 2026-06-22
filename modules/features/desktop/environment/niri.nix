@@ -57,7 +57,7 @@
 	spawn-at-startup = [
 	  {
 	    command = [
-	      "noctalia-shell"
+	      "noctalia"
 	    ];
 	  }
 	];
@@ -87,6 +87,13 @@
 	  } 
 
       {
+        matches = [ { app-id = "dev.noctalia.Noctalia.Settings"; } ];
+        open-floating = true;
+        default-column-width.fixed = 1080;
+        default-window-height.fixed = 920;
+      }
+
+      {
         matches = [ { title = "viewer.py"; } ];
         open-maximized = true;
       }
@@ -97,20 +104,10 @@
     ];
 
 	layer-rules = [
-	  # Noctalia: blur everywhere without xray for a better look
-	  {
-	    matches = [ { namespace="^noctalia-(background|launcher-overlay|dock)-.*$"; } ];
-	    /*
-	    background-effect = {
-	      blur = true;
-	      xray = false;
-	    }; */
-	  } 
-
-	  {
-	    matches = [ { namespace = "^noctalia-wallpaper*"; } ];
-	    place-within-backdrop = true;
-	  }
+      {
+        matches = [ { namespace="^noctalia-wallpaper"; } ];
+        place-within-backdrop = true;
+      }
 	];
 
 	layout = {
@@ -165,6 +162,7 @@
 	binds = {
 	  #Missing: moving to workspace by index, switch-layout, toggle-keyboard-shortcuts-inhibit, center-column
 	  #TODO: make columns outside the monitor be visible without changing focus, move column with respect to a monitor
+      #TODO: headset interaction
 
 	  "Mod+Shift+slash".action.show-hotkey-overlay = {};
 	  "Mod+O".action.toggle-overview = {};
@@ -179,25 +177,25 @@
       "Mod+Shift+F5".action.spawn-sh = "fcitx5-remote -g Default && fcitx5-remote -s keyboard-us && niri msg action switch-layout 'next'";
 
 	  #Noctalia: core functions
-	  "Mod+A".action.spawn-sh = "noctalia-shell ipc call launcher toggle";
-	  "Mod+Ctrl+V".action.spawn-sh = "noctalia-shell ipc call launcher clipboard";
-	  "Mod+F1".action.spawn-sh = "noctalia-shell ipc call sessionMenu toggle";
-	  "Mod+F11".action.spawn-sh = "noctalia-shell ipc call sessionMenu lockAndSuspend";
-	  "Mod+F12".action.spawn-sh = "noctalia-shell ipc call lockScreen lock";
+	  "Mod+A".action.spawn-sh = "noctalia msg panel-toggle launcher";
+	  "Mod+Ctrl+V".action.spawn-sh = "noctalia msg panel-toggle clipboard";
+	  "Mod+F1".action.spawn-sh = "noctalia msg panel-toggle session";
+	  "Mod+F11".action.spawn-sh = "noctalia msg session lock-and-suspend";
+	  "Mod+F12".action.spawn-sh = "noctalia msg session lock";
 
 	  #Noctalia: system controls
-	  "Mod+F7".action.spawn-sh = "noctalia-shell ipc call volume decrease";
-	  "Mod+F8".action.spawn-sh = "noctalia-shell ipc call volume increase";
-	  "Mod+F6".action.spawn-sh = "noctalia-shell ipc call volume muteOutput";
-	  "Mod+F2".action.spawn-sh = "noctalia-shell ipc call brightness decrease";
-	  "Mod+F3".action.spawn-sh = "noctalia-shell ipc call brightness increase";
+	  "Mod+F7".action.spawn-sh = "noctalia msg volume-down";
+	  "Mod+F8".action.spawn-sh = "noctalia msg volume-up";
+	  "Mod+F6".action.spawn-sh = "noctalia msg volume-mute";
+	  "Mod+F2".action.spawn-sh = "noctalia msg brightness-down";
+	  "Mod+F3".action.spawn-sh = "noctalia msg brightness-up";
 
 	  #Noctalia: plugins
-	  "Mod+Ctrl+slash".action.spawn-sh = "noctalia-shell ipc call plugin:keybind-cheatsheet toggle";
-	  "Mod+M".action.spawn-sh = "noctalia-shell ipc call idleInhibitor enable; noctalia-shell ipc call plugin:pomodoro start";
-	  "Mod+Ctrl+M".action.spawn-sh = "noctalia-shell ipc call plugin:pomodoro pause";
-	  "Mod+Shift+M".action.spawn-sh = "noctalia-shell ipc call idleInhibitor disable; noctalia-shell ipc call plugin:pomodoro resetAll";
-	  "Mod+Ctrl+E".action.spawn-sh = "noctalia-shell ipc call plugin:timer toggle";
+	  "Mod+Ctrl+slash".action.spawn-sh = "noctalia ipc call plugin:keybind-cheatsheet toggle";
+	  "Mod+M".action.spawn-sh = "noctalia msg caffeine-enable; noctalia ipc call plugin:pomodoro start";
+	  "Mod+Ctrl+M".action.spawn-sh = "noctalia ipc call plugin:pomodoro pause";
+	  "Mod+Shift+M".action.spawn-sh = "noctalia msg caffeine-disable; noctalia ipc call plugin:pomodoro resetAll";
+	  "Mod+Ctrl+E".action.spawn-sh = "noctalia ipc call plugin:timer toggle";
 
 	  #Column
       "Mod+semicolon".action.focus-column-left-or-last = {};

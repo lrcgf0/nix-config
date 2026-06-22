@@ -6,6 +6,7 @@
       localsend
       dua
       bitwarden-cli
+      zoom-us
     ];
 
     programs.fastfetch.enable = true;

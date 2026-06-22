@@ -59,6 +59,25 @@
           echo "''${t_fmt} - ''${end_fmt}"
           sleep $((minutes*60)) && viewer -rs ~/nai/output/costume
         }
+
+        batch_rename() {
+          local prefix=$1
+          local counter=1
+          local file tmp newname
+
+          for file in *.webp(nN); do
+              tmp=".rename_tmp_''${counter}.webp"
+              mv -- "$file" "$tmp"
+              ((counter++))
+          done
+
+          counter = 1
+          for file in .rename_tmp_*.webp(nN); do 
+              printf -v newname "%s%02d.webp" "$prefix" "$counter"
+              mv -- "$file" "$newname"
+              ((counter++))
+          done
+        }
       '';
     };
   };

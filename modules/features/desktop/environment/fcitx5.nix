@@ -29,6 +29,10 @@
 	        };
 	      };
 
+          addons.hangul.globalSection = {
+            Keyboard = "Sebeolsik Final";
+          };
+
 	      inputMethod = {
 	        "Groups/0" = {
 	          Name = "Default";
