@@ -25,7 +25,7 @@
           date_format = "%y.%m.%d, %u";
 
           panel = {
-            transparency_mode = "soft";
+            transparency_mode = "glass";
             session_placement = "centered";
           };
         };
@@ -34,16 +34,32 @@
           background_opacity = 0.5;
         };
 
-        lockscreen = {
-          blur_intensity = 0.0;
-        };
-
         keybinds = {
           cancel = ["escape" "Ctrl+W" "Ctrl+Comma"];
           left = ["left" "Ctrl+H"];
           right = ["right" "Ctrl+L"];
           up = ["up" "Ctrl+K"];
           down = ["down" "Ctrl+J"];
+        };
+
+        wallpaper = {
+          directory = "/home/baunaa/wallpapers/good";
+
+          automation = {
+            enabled = true;
+            interval_seconds = 300;
+          };
+        };
+
+        lockscreen = {
+          blur_intensity = 0.0;
+          tint_intensity = 0.0;
+
+          wallpaper = "/home/baunaa/wallpapers/25/00121.png";
+        };
+
+        widget.workspaces = {
+          hide_when_empty = true;
         };
 
         widget.clock = {
@@ -77,7 +93,10 @@
         };
 
         bar.default = {
-          margin_ends = 30;
+          margin_ends = 0;
+          margin_edge = 0;
+
+          background_opacity = 0;
 
           capsule = true;
 
@@ -85,6 +104,19 @@
           center = [ "workspaces" ];
           end = [ "media" "tray" "notifications" "caffeine" "bluetooth" "volume" "battery" "control-center" ];
         };
+
+        location = {
+          sunset = "03:00";
+          sunrise = "08:00";
+        };
+
+        nightlight = {
+          enabled = true;
+          temperature_day = 6500;
+          temperature_night = 4000;
+        };
+
+        weather.enabled = false;
         
       };
     };

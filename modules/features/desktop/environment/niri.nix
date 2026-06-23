@@ -78,12 +78,6 @@
 
 	    # Clips window contents to the rounded corner boundaries
 	    clip-to-geometry = true;
-	    /*
-	    # Apps: blur them all without xray for a better look
-	    background-effect = {
-	      blur = true;
-	      xray = false;
-	    }; */ 
 	  } 
 
       {
@@ -107,6 +101,22 @@
       {
         matches = [ { namespace="^noctalia-wallpaper"; } ];
         place-within-backdrop = true;
+      }
+
+      { #missing attached-panel due to xray bug
+        matches = [ { namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|osd)$"; } ];
+        background-effect = {
+          xray = true;
+          blur = false;
+        };
+      }
+
+      {
+        matches = [ { namespace="^noctalia-attached-panel"; } ];
+        background-effect = {
+          blur = true;
+          xray = false;
+        };
       }
 	];
 

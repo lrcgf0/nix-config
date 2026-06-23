@@ -71,7 +71,7 @@
               ((counter++))
           done
 
-          counter = 1
+          counter=1
           for file in .rename_tmp_*.webp(nN); do 
               printf -v newname "%s%02d.webp" "$prefix" "$counter"
               mv -- "$file" "$newname"
