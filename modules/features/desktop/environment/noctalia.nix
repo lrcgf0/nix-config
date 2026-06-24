@@ -63,7 +63,14 @@
         };
 
         widget.clock = {
-          tooltip_format = "{:%H:%M:%S}\n{:%y.%m.%d, %u}";
+          format = "{:%H:%M}";
+          tooltip_format = "{:%H:%M:%S, %Z}";
+        };
+
+        widget.date = {
+          type = "clock";
+          format = "{:%y.%m.%d, %u}";
+          tooltip_format = "{:%Y.%m.%d, %A}";
         };
 
         widget.cpu_temp = {
@@ -100,7 +107,7 @@
 
           capsule = true;
 
-          start = [ "clock" "cpu" "cpu_temp" "ram" "disk_usage" ];
+          start = [ "clock" "date" "cpu" "cpu_temp" "ram" "disk_usage" ];
           center = [ "workspaces" ];
           end = [ "media" "tray" "notifications" "caffeine" "bluetooth" "volume" "battery" "control-center" ];
         };
