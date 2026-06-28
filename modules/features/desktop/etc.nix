@@ -3,8 +3,10 @@
   { pkgs, ... }: {
     home.packages = with pkgs; [
       unzip
-      localsend
       dua
+      f2
+
+      localsend
       bitwarden-cli
       zoom-us
     ];

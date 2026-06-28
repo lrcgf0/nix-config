@@ -57,7 +57,7 @@
           local t_fmt=$(strftime "%H:%M" $t)
           local end_fmt=$(strftime "%H:%M" $((t + minutes*60)))
           echo "''${t_fmt} - ''${end_fmt}"
-          sleep $((minutes*60)) && viewer -rs ~/nai/output/costume
+          sleep $((minutes*60)) && xargs -a ~/nai/output/sfw.txt viewer -rs
         }
 
         batch_rename() {
