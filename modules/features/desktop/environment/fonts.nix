@@ -13,6 +13,8 @@
         dina-font
         aporetic
         monaspace
+
+        doulos-sil
       ];
       
       fonts.fontconfig = {

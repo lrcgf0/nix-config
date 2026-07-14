@@ -1,12 +1,4 @@
 { inputs, config, ... }: {
-
-  flake.modules.nixos.caches = {
-    nix.settings = {
-      extra-substituters = [ "https://noctalia.cachix.org" ];
-      extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
-    };
-  };
-      
   flake.modules.homeManager.desktop = 
     { pkgs, ... }: {
     imports = [
@@ -23,6 +15,8 @@
       settings = {
         shell = {
           date_format = "%y.%m.%d, %u";
+
+          clipboard_confirm_clear_history = false;
 
           panel = {
             transparency_mode = "glass";

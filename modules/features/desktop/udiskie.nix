@@ -1,5 +1,10 @@
 {
-  flake.modules.homeManager.desktop = {
+  flake.modules.homeManager.desktop = 
+  { pkgs, ... }: {
+    home.packages = with pkgs; [
+      udiskie
+    ];
+      
     services.udiskie = {
       enable = true;
 

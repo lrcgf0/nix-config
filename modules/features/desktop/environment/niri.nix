@@ -30,6 +30,7 @@
     ];
 
     home.pointerCursor = {
+      enable = true;
       gtk.enable = true;
       x11.enable = true;
 
@@ -114,8 +115,8 @@
       {
         matches = [ { namespace="^noctalia-attached-panel"; } ];
         background-effect = {
-          blur = true;
-          xray = false;
+          blur = false;
+          xray = true;
         };
       }
 	];
@@ -152,7 +153,7 @@
 	  honor-xdg-activation-with-invalid-serial = {};
 	};
 
-        input = {
+    input = {
 	  keyboard.xkb = {
 	    layout = "us,us";
 	    variant = "dvorak,";
@@ -167,6 +168,10 @@
 	    natural-scroll = true;
 	    dwt = true;
 	  };
+
+      mouse = {
+        accel-speed = -0.5;
+      };
 	};
 
 	binds = {
@@ -183,8 +188,8 @@
       "Mod+Ctrl+Return".action.spawn-sh = "kitty -o background_opacity=1.0";
 	  "Mod+Shift+Return".action.spawn = "zen";
      
-      "Mod+F5".action.spawn-sh = "fcitx5-remote -g 2 && niri msg action switch-layout 'next'";
-      "Mod+Shift+F5".action.spawn-sh = "fcitx5-remote -g Default && fcitx5-remote -s keyboard-us && niri msg action switch-layout 'next'";
+      "Mod+K".action.spawn-sh = "fcitx5-remote -g 2 && fcitx5-remote -s hangul && niri msg action switch-layout 'next'";
+      "Mod+Shift+K".action.spawn-sh = "fcitx5-remote -g Default && fcitx5-remote -s keyboard-us && niri msg action switch-layout 'next'";
 
 	  #Noctalia: core functions
 	  "Mod+A".action.spawn-sh = "noctalia msg panel-toggle launcher";
@@ -276,6 +281,7 @@
 	  "Mod+9".action.focus-workspace = 9;
 
 	  #Window
+      "Mod+Tab".action.focus-window-previous = {};
 	  "Mod+Slash".action.consume-or-expel-window-left = {};
 	  "Mod+Equal".action.consume-or-expel-window-right = {};
 
@@ -315,6 +321,8 @@
 	  "Mod+J".action.power-off-monitors = {};
 	  "Mod+Shift+B".action.spawn-sh = "bluetoothctl connect 44:EA:30:CA:82:69";
 
+      "XF86AudioPause".action.spawn-sh = "noctalia msg media toggle";
+      "XF86AudioPlay".action.spawn-sh = "noctalia msg media toggle";
 	};
       };
     };

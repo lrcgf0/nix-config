@@ -9,6 +9,8 @@
       localsend
       bitwarden-cli
       zoom-us
+
+      visidata
     ];
 
     programs.fastfetch.enable = true;
