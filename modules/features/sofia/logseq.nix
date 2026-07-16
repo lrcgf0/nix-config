@@ -8,7 +8,7 @@
     };
 
     logseq-patch = pkgs.logseq.override {
-      electron_39 = pkgs.electron_40;
+      electron_39 = pkgs.electron_41;
     };
   in {
     home.packages = with pkgs; [

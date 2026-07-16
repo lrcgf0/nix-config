@@ -107,6 +107,7 @@
         };
 
         location = {
+          custom_schedule = true;
           sunset = "03:00";
           sunrise = "08:00";
         };

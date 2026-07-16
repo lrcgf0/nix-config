@@ -321,7 +321,7 @@
 	  "Mod+J".action.power-off-monitors = {};
 	  "Mod+Shift+B".action.spawn-sh = "bluetoothctl connect 44:EA:30:CA:82:69";
 
-      "XF86AudioPause".action.spawn-sh = "noctalia msg media toggle";
+      "XF86AudioPause".action.spawn-sh = "noctalia msg media stop";
       "XF86AudioPlay".action.spawn-sh = "noctalia msg media toggle";
 	};
       };
