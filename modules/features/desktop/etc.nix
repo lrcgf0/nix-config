@@ -6,7 +6,6 @@
       dua
       f2
 
-      localsend
       bitwarden-cli
       zoom-us
 
