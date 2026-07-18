@@ -106,6 +106,9 @@
           end = [ "media" "tray" "notifications" "caffeine" "bluetooth" "volume" "battery" "control-center" ];
         };
 
+        battery.warning_threshold = 30;
+        battery.device."/org/freedesktop/UPower/devices/headset_dev_80_C3_BA_96_88_35".warning_threshold = 30;
+
         location = {
           custom_schedule = true;
           sunset = "03:00";
