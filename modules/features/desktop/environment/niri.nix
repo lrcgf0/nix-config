@@ -49,22 +49,23 @@
       enable = true;
 
       settings = {
-	outputs.eDP-1 = {
-	  scale = 1.1;
-	};
+	    outputs.eDP-1 = {
+	      scale = 1.1;
+	    };
 
         prefer-no-csd = true;
 
-	spawn-at-startup = [
-	  {
+	    spawn-at-startup = [
+	      {
 	    command = [
 	      "noctalia"
+          "fcitx5-remote -s keyboard-us"
 	    ];
-	  }
-	];
+	      }
+	    ];
 
-	window-rules  = [
-	  {
+	  window-rules  = [
+      {
 	    # Rounded corners for a modern look
 	    geometry-corner-radius = 
 	      let
@@ -104,7 +105,7 @@
         place-within-backdrop = true;
       }
 
-      { #missing attached-panel due to xray bug
+      { 
         matches = [ { namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|osd)$"; } ];
         background-effect = {
           xray = true;
@@ -115,8 +116,8 @@
       {
         matches = [ { namespace="^noctalia-attached-panel"; } ];
         background-effect = {
-          blur = false;
           xray = true;
+          blur = false;
         };
       }
 	];
@@ -186,7 +187,7 @@
       
       "Mod+Return".action.spawn = "kitty";
       "Mod+Ctrl+Return".action.spawn-sh = "kitty -o background_opacity=1.0";
-	  "Mod+Shift+Return".action.spawn = "zen";
+	  "Mod+Shift+Return".action.spawn = "zen-twilight";
      
       "Mod+K".action.spawn-sh = "fcitx5-remote -g 2 && fcitx5-remote -s hangul && niri msg action switch-layout 'next'";
       "Mod+Shift+K".action.spawn-sh = "fcitx5-remote -g Default && fcitx5-remote -s keyboard-us && niri msg action switch-layout 'next'";

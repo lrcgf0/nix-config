@@ -6,6 +6,8 @@
       dua
       f2
 
+      wev
+
       bitwarden-cli
       zoom-us
 

@@ -1,8 +1,13 @@
 {
-  flake.modules.nixos.desktop = 
-    { inputs, pkgs, ... }: {
-      environment.systemPackages = [
-        inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-      ];
+  flake.modules.homeManager.desktop = 
+  { inputs, ... }: {
+    imports = [
+      inputs.zen-browser.homeModules.twilight
+    ];
+
+    programs.zen-browser = {
+      enable = true;
+      setAsDefaultBrowser = true;
     };
+  };
 }

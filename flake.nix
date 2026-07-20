@@ -25,8 +25,10 @@
     };
 
     zen-browser = {
-      url = "github:youwen5/zen-browser-flake";
+      url = "github:0xc000022070/zen-browser-flake";
+      #url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
 
     nixvim = {
@@ -40,7 +42,7 @@
   };
 
   outputs = 
-    { flake-parts, import-tree, nixpkgs, niri, ... }@inputs:
+    { flake-parts, import-tree, nixpkgs, niri, zen-browser, ... }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [ (import-tree ./modules) ];
       
