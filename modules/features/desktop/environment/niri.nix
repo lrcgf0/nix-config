@@ -90,11 +90,21 @@
       }
 
       {
-        matches = [ { title = "viewer.py"; } ];
+        matches = [ 
+          { app-id = "zen-twilight"; } 
+          #{ title = "btop"; } dose not work
+          { title = "Cursor Agents"; }
+          { app-id = "org.kde.okular"; }
+          { app-id = "joplin-app-desktop"; }
+        ];
         open-maximized = true;
       }
-      { 
-        matches = [ { title = ".viewer-wrapped"; } ];
+
+      {
+        matches = [ 
+          { title = "viewer.py"; } 
+          { title = ".viewer-wrapped"; }
+        ];
         open-maximized = true;
       }
     ];
