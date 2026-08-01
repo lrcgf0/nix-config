@@ -59,7 +59,7 @@
 	      {
 	    command = [
 	      "noctalia"
-          "fcitx5-remote -s keyboard-us"
+          # "fcitx5-remote -s keyboard-us" does not work
 	    ];
 	      }
 	    ];
@@ -91,7 +91,7 @@
 
       {
         matches = [ 
-          { app-id = "zen-twilight"; } 
+          { title = "Zen Twilight"; }
           #{ title = "btop"; } dose not work
           { title = "Cursor Agents"; }
           { app-id = "org.kde.okular"; }

@@ -13,6 +13,10 @@
       enable = true;
 
       settings = {
+        theme = {
+          mode = "dark";
+        };
+
         shell = {
           date_format = "%y.%m.%d, %u";
 
@@ -74,7 +78,7 @@
 
         widget.disk_usage = {
           type = "sysmon";
-          stat = "disk_pct";
+          stat = "disk_free";
         };
 
         widget.media = {
@@ -109,9 +113,25 @@
         battery.warning_threshold = 30;
         battery.device."/org/freedesktop/UPower/devices/headset_dev_80_C3_BA_96_88_35".warning_threshold = 30;
 
+        idle.behavior.lock = {
+          timeout = 600;
+          action = "lock";
+          enabled = true;
+        };
+        idle.behavior.screen-off = {
+          timeout = 660;
+          action = "screen_off";
+          enabled = true;
+        };
+        idle.behavior.suspend = {
+          timeout = 900;
+          action = "lock_and_suspend";
+          enabled = true;
+        };
+
         location = {
           custom_schedule = true;
-          sunset = "03:00";
+          sunset = "02:00";
           sunrise = "08:00";
         };
 
