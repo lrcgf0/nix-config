@@ -114,17 +114,17 @@
         battery.device."/org/freedesktop/UPower/devices/headset_dev_80_C3_BA_96_88_35".warning_threshold = 30;
 
         idle.behavior.lock = {
-          timeout = 600;
+          timeout = 900;
           action = "lock";
           enabled = true;
         };
         idle.behavior.screen-off = {
-          timeout = 660;
+          timeout = 960;
           action = "screen_off";
           enabled = true;
         };
         idle.behavior.suspend = {
-          timeout = 900;
+          timeout = 1200;
           action = "lock_and_suspend";
           enabled = true;
         };

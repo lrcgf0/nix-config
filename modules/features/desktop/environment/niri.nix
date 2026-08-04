@@ -148,6 +148,14 @@
 	  ];
 		
 	  background-color = "transparent";
+
+      focus-ring.active = {
+        gradient = {
+          from = "#ffd166";
+          to = "#ef476f";
+          angle = 90;
+        };
+      };
 	};
 
 	overview = {
@@ -210,8 +218,8 @@
 	  "Mod+F12".action.spawn-sh = "noctalia msg session lock";
 
 	  #Noctalia: system controls
-	  "Mod+F7".action.spawn-sh = "noctalia msg volume-down";
-	  "Mod+F8".action.spawn-sh = "noctalia msg volume-up";
+	  "Mod+F7".action.spawn-sh = "noctalia msg volume-down 3";
+	  "Mod+F8".action.spawn-sh = "noctalia msg volume-up 3";
 	  "Mod+F6".action.spawn-sh = "noctalia msg volume-mute";
 	  "Mod+F2".action.spawn-sh = "noctalia msg brightness-down";
 	  "Mod+F3".action.spawn-sh = "noctalia msg brightness-up";
@@ -332,8 +340,8 @@
 	  "Mod+J".action.power-off-monitors = {};
 	  "Mod+Shift+B".action.spawn-sh = "bluetoothctl connect 44:EA:30:CA:82:69";
 
-      "XF86AudioPause".action.spawn-sh = "noctalia msg media stop";
-      "XF86AudioPlay".action.spawn-sh = "noctalia msg media toggle";
+      #"XF86AudioPause".action.spawn-sh = "noctalia msg media stop";
+      #"XF86AudioPlay".action.spawn-sh = "noctalia msg media toggle";
 	};
       };
     };
