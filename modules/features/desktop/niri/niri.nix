@@ -156,6 +156,8 @@
           angle = 90;
         };
       };
+
+      tab-indicator.active.color = "#ef476f";
 	};
 
 	overview = {

@@ -18,8 +18,6 @@
       colorschemes.catppuccin.enable = true;
       plugins.lualine.enable = true;
     
-      plugins.nvim-tree.enable = true;
-
       globals = {
         mapleader = " ";
       };
