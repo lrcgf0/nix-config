@@ -107,6 +107,11 @@
         ];
         open-maximized = true;
       }
+
+      {
+        matches = [ { app-id = "waydroid.com.neowizgames.game.browndust2.ones"; } ];
+        open-fullscreen = true;
+      }
     ];
 
 	layer-rules = [
