@@ -1,6 +1,12 @@
 {
   flake.modules.homeManager.sofia = 
-    { pkgs, ... }: {
-      home.packages = [ pkgs.readest ];
+    { inputs, pkgs, system, ... }:
+    let
+      stable = import inputs.nixpkgs-stable {
+        system = pkgs.stdenv.hostPlatform.system;
+        config.allowUnfree = true;
+      };
+    in {
+      home.packages = [ stable.readest ];
     };
 }

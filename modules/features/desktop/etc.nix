@@ -3,15 +3,14 @@
   { pkgs, ... }: {
     home.packages = with pkgs; [
       unzip
+      unar
       dua
       f2
 
       wev
 
       bitwarden-cli
-      zoom-us
-
-      visidata
+      #zoom-us
     ];
 
     programs.fastfetch.enable = true;

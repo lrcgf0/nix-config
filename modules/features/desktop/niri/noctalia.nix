@@ -1,6 +1,9 @@
 { inputs, config, ... }: {
   flake.modules.homeManager.desktop = 
     { pkgs, ... }: {
+    # Home Manager now ships this option too; keep the flake module.
+    disabledModules = [ "programs/noctalia.nix" ];
+
     imports = [
       inputs.noctalia.homeModules.default
     ];

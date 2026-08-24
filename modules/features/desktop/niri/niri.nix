@@ -64,6 +64,10 @@
 	      }
 	    ];
 
+        hotkey-overlay = {
+          skip-at-startup = true;
+        };
+
 	  window-rules  = [
       {
 	    # Rounded corners for a modern look
@@ -172,6 +176,8 @@
 	cursor = {
 	  theme = "Bibata-Modern-Ice";
 	  size = 28;
+
+      hide-after-inactive-ms = 10000;
 	};
 
 	debug = {
