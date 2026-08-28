@@ -7,6 +7,9 @@
         config.allowUnfree = true;
       };
     in {
-      home.packages = [ stable.readest ];
+      home.packages = [ 
+        #stable.readest
+        pkgs.readest
+      ];
     };
 }

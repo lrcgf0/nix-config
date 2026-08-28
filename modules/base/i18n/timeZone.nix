@@ -1,5 +1,5 @@
 {
   flake.modules.nixos.base = {
-    time.timeZone = "Asia/Seoul";
+    time.timeZone = "US/Eastern";
   };
 }
