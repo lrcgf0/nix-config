@@ -1,7 +1,7 @@
 {
   flake.modules.nixos.base = {
     services.resolved = {
-      enable = true;
+      #enable = true;
 
       settings.Resolve = {
         DNS = [

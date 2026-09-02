@@ -11,8 +11,9 @@
       electron_39 = pkgs.electron_41;
     };
   in {
-    home.packages = with pkgs; [
-      logseq-patch
+    home.packages = [
+      inputs.logseq-nightly.packages.${pkgs.stdenv.hostPlatform.system}.logseq
+      #pkgs.logseq-patch
     ];
   };
 }

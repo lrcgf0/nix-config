@@ -11,6 +11,8 @@
 
       bitwarden-cli
       #zoom-us
+
+      portfolio
     ];
 
     programs.fastfetch.enable = true;

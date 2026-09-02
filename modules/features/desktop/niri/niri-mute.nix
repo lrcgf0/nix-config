@@ -41,6 +41,7 @@ in
     binds = {
         # Pressing Mod+M will mute whatever app name is currently written in the text file
         "Mod+period".action.spawn = "${toggleTargetMute}/bin/toggle-target-mute";
+        "Mod+Shift+period".action.spawn = "~/.config/niri/toggle-focused-audio";
     };
   };
 };

@@ -34,11 +34,23 @@
     nixvim = {
       url = "github:nix-community/nixvim";
     };
+
+    logseq-nightly = {
+      url = "github:Bad3r/nix-logseq-git-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   
   nixConfig = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+    extra-substituters = [ 
+      "https://noctalia.cachix.org" 
+      "https://nix-logseq-git-flake.cachix.org"
+    ];
+
+    extra-trusted-public-keys = [ 
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" 
+      "nix-logseq-git-flake.cachix.org-1:DSBNW07PSRyCvS926tpIWahb53OIydwwZhsP6LhJNZo="
+      ];
   };
 
   outputs = 
