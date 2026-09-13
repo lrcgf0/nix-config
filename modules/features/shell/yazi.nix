@@ -28,9 +28,25 @@
         opener = {
           image = [
             { 
-              run = "viewer \"$@\"";
+              run = "viewer %s";
               orphan = true;
               desc = "viewer";
+            }
+          ];
+
+          ts = [
+            {
+              run = "mpv %s";
+              orphan = true;
+              desc = "ts";
+            }
+          ];
+
+          pdf = [
+            {
+              run = "soffice --draw %s";
+              orphan = true;
+              desc = "pdf";
             }
           ];
         };
@@ -40,6 +56,16 @@
             {
               mime = "image/*";
               use = "image";
+            }
+
+            {
+              url = "*.ts";
+              use = "ts";
+            }
+
+            { 
+              url = "*.pdf";
+              use = "pdf";
             }
           ];
         };
