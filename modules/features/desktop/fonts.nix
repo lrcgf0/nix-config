@@ -5,6 +5,7 @@
       fonts.packages = with pkgs; [
         nerd-fonts.hack
         nerd-fonts.jetbrains-mono
+        nerd-fonts.tinos
         noto-fonts-color-emoji
         noto-fonts-cjk-sans
         noto-fonts-cjk-serif
