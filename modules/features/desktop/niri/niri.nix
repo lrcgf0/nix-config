@@ -100,6 +100,7 @@
           { title = "Cursor Agents"; }
           { app-id = "org.kde.okular"; }
           { app-id = "joplin-app-desktop"; }
+          { title = "Portfolio Performance"; }
         ];
         open-maximized = true;
       }
@@ -115,6 +116,11 @@
       {
         matches = [ { app-id = "waydroid.com.neowizgames.game.browndust2.ones"; } ];
         open-fullscreen = true;
+      }
+
+      {
+        matches = [ { title = "Charting Workstation"; } ];
+        open-maximized = true;
       }
     ];
 
