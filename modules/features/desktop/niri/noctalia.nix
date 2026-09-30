@@ -134,7 +134,7 @@
 
         location = {
           custom_schedule = true;
-          sunset = "02:00";
+          sunset = "22:00";
           sunrise = "08:00";
         };
 
