@@ -51,7 +51,22 @@
       settings = {
 	    outputs.eDP-1 = {
 	      scale = 1.1;
+          position.x = -1745;
+          position.y = 0;
 	    };
+
+        outputs.DP-2 = {
+          mode = {
+            width = 2560;
+            height = 1600;
+            refresh = 144.001;
+          };
+          
+          position.x = 0;
+          position.y = 0;
+
+          focus-at-startup = true;
+        };
 
         prefer-no-csd = true;
 
@@ -114,7 +129,10 @@
       }
 
       {
-        matches = [ { app-id = "waydroid.com.neowizgames.game.browndust2.ones"; } ];
+        matches = [ 
+          { app-id = "waydroid.com.neowizgames.game.browndust2.ones"; } 
+          { app-id = "readest"; }
+        ];
         open-fullscreen = true;
       }
 
