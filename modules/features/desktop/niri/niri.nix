@@ -55,7 +55,7 @@
           position.y = 0;
 	    };
 
-        outputs.DP-2 = {
+        outputs.DP-1 = {
           mode = {
             width = 2560;
             height = 1600;
@@ -246,6 +246,8 @@
      
       "Mod+K".action.spawn-sh = "fcitx5-remote -g 2 && fcitx5-remote -s hangul && niri msg action switch-layout 'next'";
       "Mod+Shift+K".action.spawn-sh = "fcitx5-remote -g Default && fcitx5-remote -s keyboard-us && niri msg action switch-layout 'next'";
+      "Mod+U".action.spawn-sh = "wl-kbptr";
+      "Mod+Shift+U".action.spawn-sh = "wl-kbptr -o modes=floating,click -o mode_floating.source=detect";
 
 	  #Noctalia: core functions
 	  "Mod+A".action.spawn-sh = "noctalia msg panel-toggle launcher";
