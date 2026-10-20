@@ -20,6 +20,10 @@
           mode = "dark";
         };
 
+        audio = {
+          enable_power_sounds = false;
+        };
+
         shell = {
           date_format = "%y.%m.%d, %u";
 
