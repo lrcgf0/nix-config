@@ -9,6 +9,10 @@
   };
 
   flake.modules.homeManager.shell = {
+    home.sessionPath = [
+      "$HOME/.local/bin"
+    ];
+
     programs.zsh = {
       enable = true;
 
@@ -37,6 +41,8 @@
       };
 
       initContent = ''
+        export PATH="$HOME/.local/bin:$PATH"
+
         bindkey '^E' autosuggest-accept
         bindkey "^[[1;5C" forward-word
 	    bindkey "^[[1;5D" backward-word
