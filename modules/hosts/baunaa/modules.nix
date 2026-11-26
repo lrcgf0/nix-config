@@ -8,6 +8,7 @@
       desktop
       games
       dev
+      ai
     ]
 
     ++ [
