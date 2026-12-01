@@ -1,4 +1,7 @@
 {
+  flake.modules.nixos.desktop = {
+  };
+  
   flake.modules.homeManager.desktop = 
   { pkgs, ... }: {
     home.packages = with pkgs; [
