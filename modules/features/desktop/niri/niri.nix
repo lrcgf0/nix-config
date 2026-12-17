@@ -55,7 +55,7 @@
           position.y = 0;
 	    };
 
-        outputs.DP-1 = {
+        outputs.DP-2 = {
           mode = {
             width = 2560;
             height = 1600;
